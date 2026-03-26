@@ -1,0 +1,38 @@
+{
+  "name": "electron-web-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "productName": "Starter App",
+  "bundleId": "com.example.starterapp",
+  "scripts": {
+    "dev": "vite",
+    "build": "bun run build:client && bun run build:ssr && bun run build:server",
+    "build:client": "vite build --outDir dist/client",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist/server",
+    "build:server": "tsup server/index.ts --format esm --out-dir dist --target node22 --splitting false",
+    "build:electron": "tsup electron/main.ts electron/preload.ts --format esm --out-dir dist/electron --target node22 --splitting false --external electron",
+    "build:static": "vite build --outDir dist/static",
+    "package:macos": "bun run build && bun run build:electron && node scripts/package-macos-app.mjs",
+    "start": "NODE_ENV=production bun dist/index.js",
+    "electron": "bun run build && bun run build:electron && electron dist/electron/main.js",
+    "electron:web": "bun run build:electron && ELECTRON_START_URL=http://127.0.0.1:5173 electron dist/electron/main.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^37.5.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}
+
