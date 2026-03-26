@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "electron-web-starter",
+      "name": "web-electron-starter",
       "dependencies": {
         "express": "^5.1.0",
         "react": "^19.1.1",
